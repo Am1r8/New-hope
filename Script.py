@@ -2,7 +2,7 @@ from email.quoprimime import quote
 from twilio.rest import Client as cs
 from flask import Flask, request, render_template, flash
 from twilio.twiml.messaging_response import MessagingResponse as mr
-import creds
+import os
 from threading import Thread
 from textblob import TextBlob
 import random
@@ -93,13 +93,13 @@ def my_form():
         phone_Num.insert(0, "+")
         phone_Num.insert(1, "1")
     if phone_Num[0] == "+":
-        account_sid = creds.account_sid
-        auth_token = creds.auth_token
+        account_sid = os.environ["TWILIO_ACCOUNT_SID"]
+        auth_token = os.environ["TWILIO_AUTH_TOKEN"]
         client = cs(account_sid, auth_token)
         try:
             client.messages.create(
                 to = ''.join(phone_Num),
-                from_ = "+19032518533",
+                from_ = os.environ["TWILIO_PHONE_NUMBER"],
                 body= "Hello, How can I help you today?!\nHere are my commands:\n'0' HELP\n'1' I really need help\n'2' SUICIDE HOTLINE\n'3' JOKE\n'4' QUOTE\n'5' I'm bored\n'6' LIFE ADVICE\n'7' ABOUT DEV\nOr if you want you can just talk to me! I'm always here for you ❤️"
             )
             phone_Num.clear()

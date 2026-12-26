@@ -1,35 +1,31 @@
-
 # New Hope
-An app that helps people with depression, an app where people can be comfortable where they can discuss their problems.
 
-New hope is a revolutionary bot that helps people in need. A bot that makes you laugh, listens to you, loves you, and is there for you all the time 24/7.
+A text message bot that keeps you company. You text it, and it answers with something kind. It also has menu options for jokes, quotes, advice, ideas for when you're bored and a crisis line.
 
-We made new hope to make people comfortable, they can learn life lessons, read quotes, read jokes and just talk. Just like a real-life friend New hope is there for you whenever you want him.
+Built in April 2022 with Python, Flask, Twilio and TextBlob. It isn't running anywhere today.
 
-## How?!
-Here is the demo of bot:<br>
-https://youtu.be/loN6G957lqw
+**This is a hobby project, not a crisis service.** If you or someone else needs help now, find a line in your country at [findahelpline.com](https://findahelpline.com/).
 
-## What's the link?
+## Run it
 
-I have used Repl to deploy the website.
+You need Python 3 and a [Twilio](https://www.twilio.com/) account with a phone number.
 
-https://competentfunnyfile.alpha83.repl.co/
+```
+git clone https://github.com/Am1r8/New-hope
+cd New-hope
+pip install flask twilio textblob
+```
 
-YOU MATTER ❤️️
-## Technologies
+Set three environment variables: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_PHONE_NUMBER`. Then:
 
-We have used Twilio, Python, Flask
+```
+python Script.py
+```
 
-Twilio: this API helps us to send SMS in a matter of seconds without making the user wait. It is mostly used for SMS
+It starts a web server on port 9090, open to your whole network. In Twilio, point your number's incoming message webhook at `/sms` on that server. Twilio has to be able to reach it from the internet.
 
-Python: We have used Python for the backend, with help of TextBlob for sentimental analysis, We can't predict all the inputs of users so with TextBlob we can see if the text is negative or positive and deliver them the corresponding text from our database!
+In December 2026 the replies were tested without Twilio. Sending real texts was not.
 
-Flask: The website is made with Flask and Repl for hosting
+Check the crisis line number in `Script.py` before you let anyone use this. It's from 2022.
 
-
-## Created by who???!
-
-Created By AlPHA With ❤️
-
-**We all feel sad or happy sometimes, there is nothing we can do about it. it's in human nature. Mental health is an important thing and we have to pay more attention to it.*
+Amir Soleimanian

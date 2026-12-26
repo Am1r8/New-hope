@@ -1,2 +1,5 @@
+__pycache__/
+*.pyc
 creds.py
 test.py
+.env
